@@ -1,0 +1,51 @@
+from typing import Optional
+from pathlib import Path
+from core.types import Language
+EXTENSION_MAP = {
+    ".py": Language.PYTHON,
+    ".js": Language.JAVASCRIPT,
+    ".jsx": Language.JAVASCRIPT,
+    ".ts": Language.TYPESCRIPT,
+    ".tsx": Language.TYPESCRIPT,
+    ".go": Language.GO,
+    ".cs": Language.CSHARP,
+    ".rs": Language.RUST,
+    ".php": Language.PHP,
+    ".cpp": Language.CPP,
+    ".cc": Language.CPP,
+    ".cxx": Language.CPP,
+    ".hpp": Language.CPP,
+    ".h": Language.CPP,
+    ".java": Language.JAVA,
+    ".c": Language.C,
+    ".kt": Language.KOTLIN,
+    ".kts": Language.KOTLIN,
+    ".rb": Language.RUBY,
+    ".ml": Language.OCAML,
+    ".mli": Language.OCAML,
+    ".sh": Language.BASH,
+    ".bash": Language.BASH,
+    ".vb": Language.VB,
+    ".vbs": Language.VB,
+    ".pl": Language.PERL,
+    ".pm": Language.PERL,
+    ".pas": Language.PASCAL,
+    ".cob": Language.COBOL,
+    ".cbl": Language.COBOL,
+    ".r": Language.R,
+    ".R": Language.R,
+    ".f": Language.FORTRAN,
+    ".f90": Language.FORTRAN,
+    ".f95": Language.FORTRAN,
+    ".hs": Language.HASKELL,
+    ".asm": Language.ASSEMBLY,
+    ".s": Language.ASSEMBLY,
+    ".m": Language.OBJECTIVEC,
+    ".swift": Language.SWIFT,
+    ".pl": Language.PROLOG,
+    ".pro": Language.PROLOG,
+}
+
+def detect_language(filename: str) -> Optional[Language]:
+    ext = Path(filename).suffix.lower()
+    return EXTENSION_MAP.get(ext)
